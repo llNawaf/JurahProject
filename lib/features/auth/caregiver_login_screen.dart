@@ -1,0 +1,152 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../widgets/jurah_button.dart';
+import '../../../widgets/jurah_text_field.dart';
+import '../../../blocs/auth/auth_cubit.dart';
+import '../../../core/localization/l10n/generated/app_localizations.dart';
+import '../../../core/utils/app_error_mapper.dart';
+import '../../../core/utils/app_validators.dart';
+
+class CaregiverLoginScreen extends StatefulWidget {
+  const CaregiverLoginScreen({super.key});
+
+  @override
+  State<CaregiverLoginScreen> createState() => _CaregiverLoginScreenState();
+}
+
+class _CaregiverLoginScreenState extends State<CaregiverLoginScreen> {
+  final _emailController = TextEditingController();
+  final _passController = TextEditingController();
+
+  String? _emailError;
+  String? _passwordError;
+  int _failedAttempts = 0;
+
+  @override
+  void dispose() {
+    _emailController.dispose();
+    _passController.dispose();
+    super.dispose();
+  }
+
+  bool _validate(AppLocalizations l10n) {
+    final emailErr = AppValidators.email(_emailController.text, l10n);
+    final passErr = AppValidators.password(_passController.text, l10n);
+    setState(() {
+      _emailError = emailErr;
+      _passwordError = passErr;
+    });
+    return emailErr == null && passErr == null;
+  }
+
+  void _handleLogin(AppLocalizations l10n) {
+    if (!_validate(l10n)) return;
+    context.read<AuthCubit>().loginAsCaregiver(
+          _emailController.text.trim(),
+          _passController.text,
+        );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context)!;
+
+    return BlocConsumer<AuthCubit, AuthState>(
+      listener: (context, state) {
+        if (state.error != null) {
+          setState(() => _failedAttempts++);
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(AppErrorMapper.map(state.error!, l10n)),
+              backgroundColor: theme.colorScheme.error,
+            ),
+          );
+          context.read<AuthCubit>().clearError();
+        }
+      },
+      builder: (context, state) {
+        return Scaffold(
+          appBar: AppBar(title: Text(l10n.caregiverLogin)),
+          body: SingleChildScrollView(
+            padding: const EdgeInsets.all(24.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(l10n.welcomeBack, style: theme.textTheme.displayMedium),
+                const SizedBox(height: 8),
+                Text(
+                  l10n.signInMonitorPatient,
+                  style: theme.textTheme.bodyLarge?.copyWith(
+                    color: theme.textTheme.labelSmall?.color,
+                  ),
+                ),
+                const SizedBox(height: 32),
+                JurahTextField(
+                  label: l10n.email,
+                  hint: l10n.regEmailHint,
+                  controller: _emailController,
+                  keyboardType: TextInputType.emailAddress,
+                  isRequired: true,
+                  errorText: _emailError,
+                  onChanged: (_) => setState(() => _emailError = null),
+                ),
+                const SizedBox(height: 20),
+                JurahTextField(
+                  label: l10n.password,
+                  hint: l10n.enterPassword,
+                  controller: _passController,
+                  obscureText: true,
+                  isRequired: true,
+                  errorText: _passwordError,
+                  onChanged: (_) => setState(() => _passwordError = null),
+                ),
+                const SizedBox(height: 40),
+                JurahButton(
+                  text: l10n.login,
+                  isLoading: state.isLoading,
+                  onPressed:
+                      state.isLoading ? null : () => _handleLogin(l10n),
+                ),
+                const SizedBox(height: 24),
+                if (_failedAttempts >= 3) ...[
+                  Center(
+                    child: GestureDetector(
+                      onTap: () => context.push('/forgot_password'),
+                      child: Text(
+                        l10n.forgotPassword,
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: theme.colorScheme.primary,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                ],
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(l10n.dontHaveAccount,
+                        style: theme.textTheme.bodyMedium),
+                    GestureDetector(
+                      onTap: () => context.push('/caregiver/register'),
+                      child: Text(
+                        l10n.registerHere,
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: theme.colorScheme.primary,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
