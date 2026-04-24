@@ -86,7 +86,6 @@ Internally, the app follows an MVC-like structure:
 
 ## 📌 Future Improvements
 
-- Dark mode support  
 - Advanced analytics for adherence  
 - Smart health recommendations  
 
