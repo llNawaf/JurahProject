@@ -75,18 +75,6 @@ Internally, the app follows an MVC-like structure:
 
 ---
 
-## 📦 Project Structure
-lib/
-├── core/
-├── models/
-├── services/
-├── blocs/
-├── features/
-├── widgets/
-└── router/
-
----
-
 ## ⚠️ Important Notes
 
 - Only patients can update dose status  
