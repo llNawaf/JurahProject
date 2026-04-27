@@ -30,9 +30,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get fullName => 'الاسم الكامل';
 
   @override
-  String get phoneOrEmail => 'رقم الهاتف أو البريد الإلكتروني';
-
-  @override
   String get password => 'كلمة المرور';
 
   @override
@@ -375,9 +372,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get signInToTrack => 'سجل الدخول لتتبع أدويتك وصحتك.';
 
   @override
-  String get enterPhoneOrEmail => 'أدخل رقم الهاتف أو البريد الإلكتروني';
-
-  @override
   String get enterPassword => 'أدخل كلمة المرور';
 
   @override
@@ -461,9 +455,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get email => 'البريد الإلكتروني';
-
-  @override
-  String get phoneNumberStr => 'رقم الهاتف';
 
   @override
   String get provNavPatients => 'المرضى';

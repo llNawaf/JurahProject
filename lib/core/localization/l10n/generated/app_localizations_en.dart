@@ -30,9 +30,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fullName => 'Full Name';
 
   @override
-  String get phoneOrEmail => 'Phone or Email';
-
-  @override
   String get password => 'Password';
 
   @override
@@ -376,9 +373,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get signInToTrack => 'Sign in to track your medications and health.';
 
   @override
-  String get enterPhoneOrEmail => 'Enter your phone or email';
-
-  @override
   String get enterPassword => 'Enter your password';
 
   @override
@@ -462,9 +456,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get email => 'Email';
-
-  @override
-  String get phoneNumberStr => 'Phone Number';
 
   @override
   String get provNavPatients => 'Patients';

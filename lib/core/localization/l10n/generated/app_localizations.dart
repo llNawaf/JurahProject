@@ -140,12 +140,6 @@ abstract class AppLocalizations {
   /// **'Full Name'**
   String get fullName;
 
-  /// No description provided for @phoneOrEmail.
-  ///
-  /// In en, this message translates to:
-  /// **'Phone or Email'**
-  String get phoneOrEmail;
-
   /// No description provided for @password.
   ///
   /// In en, this message translates to:
@@ -818,12 +812,6 @@ abstract class AppLocalizations {
   /// **'Sign in to track your medications and health.'**
   String get signInToTrack;
 
-  /// No description provided for @enterPhoneOrEmail.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter your phone or email'**
-  String get enterPhoneOrEmail;
-
   /// No description provided for @enterPassword.
   ///
   /// In en, this message translates to:
@@ -991,12 +979,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Email'**
   String get email;
-
-  /// No description provided for @phoneNumberStr.
-  ///
-  /// In en, this message translates to:
-  /// **'Phone Number'**
-  String get phoneNumberStr;
 
   /// No description provided for @provNavPatients.
   ///

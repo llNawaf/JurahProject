@@ -43,9 +43,9 @@ class PatientModel {
   int? get age {
     if (_dateOfBirth == null) return null;
     final now = DateTime.now();
-    int a = now.year - _dateOfBirth!.year;
-    if (now.month < _dateOfBirth!.month ||
-        (now.month == _dateOfBirth!.month && now.day < _dateOfBirth!.day)) {
+    int a = now.year - _dateOfBirth.year;
+    if (now.month < _dateOfBirth.month ||
+        (now.month == _dateOfBirth.month && now.day < _dateOfBirth.day)) {
       a--;
     }
     return a;
@@ -74,7 +74,7 @@ class PatientModel {
       'user_id': _userId,
       if (_patientIdentifier != null) 'patient_identifier': _patientIdentifier,
       'full_name': _fullName,
-      if (_dateOfBirth != null) 'date_of_birth': _dateOfBirth!.toIso8601String(),
+      if (_dateOfBirth != null) 'date_of_birth': _dateOfBirth.toIso8601String(),
       if (_weightKg != null) 'weight_kg': _weightKg,
     };
   }

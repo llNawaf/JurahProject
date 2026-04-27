@@ -320,13 +320,11 @@ class AuthService {
   Future<UserModel> updateProfile(
     String userId, {
     String? fullName,
-    String? phone,
   }) async {
     final updates = <String, dynamic>{};
     if (fullName != null && fullName.isNotEmpty) {
       updates['full_name'] = fullName;
     }
-    if (phone != null) updates['phone'] = phone;
     if (updates.isNotEmpty) {
       await _client.from('profiles').update(updates).eq('id', userId);
     }
@@ -494,7 +492,7 @@ class AuthService {
     try {
       final profileRow = await _client
           .from('profiles')
-          .select('id, full_name, phone')
+          .select('id, full_name')
           .eq('id', userId)
           .maybeSingle();
 
@@ -557,7 +555,6 @@ class AuthService {
         id: userId,
         fullName: profileRow['full_name'] as String? ?? '',
         email: email,
-        phone: profileRow['phone'] as String?,
         roles: roles,
         verificationStatus: verificationStatus,
         patientIdentifier: patientIdentifier,

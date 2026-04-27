@@ -251,12 +251,12 @@ class AuthCubit extends Cubit<AuthState> {
   // PROFILE
   // ──────────────────────────────────────────────────────────────
 
-  Future<void> updateProfile({String? fullName, String? phone}) async {
+  Future<void> updateProfile({String? fullName}) async {
     final userId = state.user?.id;
     if (userId == null) return;
     emit(state.copyWith(isLoading: true, clearError: true));
     try {
-      final user = await _authService.updateProfile(userId, fullName: fullName, phone: phone);
+      final user = await _authService.updateProfile(userId, fullName: fullName);
       emit(state.copyWith(user: user, isLoading: false));
     } on AuthException catch (e) {
       emit(state.copyWith(isLoading: false, error: e.message));

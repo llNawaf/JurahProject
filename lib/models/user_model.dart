@@ -2,7 +2,6 @@ class UserModel {
   final String _id;
   final String _fullName;
   final String? _email;
-  final String? phone; // not in UML private list
   final List<String> _roles;
   final String? _verificationStatus;
   final String? _patientIdentifier;
@@ -22,7 +21,6 @@ class UserModel {
     required String id,
     required String fullName,
     String? email,
-    this.phone,
     required List<String> roles,
     String? verificationStatus,
     String? patientIdentifier,
@@ -46,9 +44,9 @@ class UserModel {
   int? get age {
     if (_dateOfBirth == null) return null;
     final now = DateTime.now();
-    int a = now.year - _dateOfBirth!.year;
-    if (now.month < _dateOfBirth!.month ||
-        (now.month == _dateOfBirth!.month && now.day < _dateOfBirth!.day)) {
+    int a = now.year - _dateOfBirth.year;
+    if (now.month < _dateOfBirth.month ||
+        (now.month == _dateOfBirth.month && now.day < _dateOfBirth.day)) {
       a--;
     }
     return a;
@@ -64,7 +62,6 @@ class UserModel {
       id: map['id'] as String,
       fullName: map['full_name'] as String? ?? '',
       email: map['email'] as String?,
-      phone: map['phone'] as String?,
       roles: List<String>.from(map['roles'] as List? ?? []),
       verificationStatus: map['verification_status'] as String?,
       patientIdentifier: map['patient_identifier'] as String?,
@@ -76,7 +73,6 @@ class UserModel {
       'id': _id,
       'full_name': _fullName,
       'email': _email,
-      'phone': phone,
       'roles': _roles,
       'verification_status': _verificationStatus,
       'patient_identifier': _patientIdentifier,
