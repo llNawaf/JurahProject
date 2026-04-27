@@ -1,39 +1,51 @@
 class PatientModel {
   /// In Supabase this equals the patient's auth user_id.
-  final String id;
-  final String userId;
-  final String? patientIdentifier;
-  final String fullName;
-  final DateTime? dateOfBirth;
-  final double? weightKg;
+  final String _id;
+  final String _userId;
+  final String? _patientIdentifier;
+  final String _fullName;
+  final DateTime? _dateOfBirth;
+  final double? _weightKg;
+
+  String get id => _id;
+  String get userId => _userId;
+  String? get patientIdentifier => _patientIdentifier;
+  String get fullName => _fullName;
+  DateTime? get dateOfBirth => _dateOfBirth;
+  double? get weightKg => _weightKg;
 
   PatientModel({
-    required this.id,
-    required this.userId,
-    this.patientIdentifier,
-    required this.fullName,
-    this.dateOfBirth,
-    this.weightKg,
-  });
+    required String id,
+    required String userId,
+    String? patientIdentifier,
+    required String fullName,
+    DateTime? dateOfBirth,
+    double? weightKg,
+  })  : _id = id,
+        _userId = userId,
+        _patientIdentifier = patientIdentifier,
+        _fullName = fullName,
+        _dateOfBirth = dateOfBirth,
+        _weightKg = weightKg;
 
   /// First word of fullName — used for avatar initials.
   String get firstName {
-    final parts = fullName.trim().split(' ');
+    final parts = _fullName.trim().split(' ');
     return parts.isNotEmpty ? parts.first : '';
   }
 
   String get lastName {
-    final parts = fullName.trim().split(' ');
+    final parts = _fullName.trim().split(' ');
     return parts.length > 1 ? parts.sublist(1).join(' ') : '';
   }
 
   /// Computed from dateOfBirth; null when dateOfBirth is unknown.
   int? get age {
-    if (dateOfBirth == null) return null;
+    if (_dateOfBirth == null) return null;
     final now = DateTime.now();
-    int a = now.year - dateOfBirth!.year;
-    if (now.month < dateOfBirth!.month ||
-        (now.month == dateOfBirth!.month && now.day < dateOfBirth!.day)) {
+    int a = now.year - _dateOfBirth!.year;
+    if (now.month < _dateOfBirth!.month ||
+        (now.month == _dateOfBirth!.month && now.day < _dateOfBirth!.day)) {
       a--;
     }
     return a;
@@ -58,12 +70,12 @@ class PatientModel {
 
   Map<String, dynamic> toMap() {
     return {
-      'id': id,
-      'user_id': userId,
-      if (patientIdentifier != null) 'patient_identifier': patientIdentifier,
-      'full_name': fullName,
-      if (dateOfBirth != null) 'date_of_birth': dateOfBirth!.toIso8601String(),
-      if (weightKg != null) 'weight_kg': weightKg,
+      'id': _id,
+      'user_id': _userId,
+      if (_patientIdentifier != null) 'patient_identifier': _patientIdentifier,
+      'full_name': _fullName,
+      if (_dateOfBirth != null) 'date_of_birth': _dateOfBirth!.toIso8601String(),
+      if (_weightKg != null) 'weight_kg': _weightKg,
     };
   }
 }

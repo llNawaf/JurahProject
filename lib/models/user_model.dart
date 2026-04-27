@@ -1,38 +1,54 @@
 class UserModel {
-  final String id;
-  final String fullName;
-  final String? email;
-  final String? phone;
-  final List<String> roles; // 'patient', 'provider', 'caregiver'
-  final String? verificationStatus; // 'pending', 'approved', 'rejected'
-  final String? patientIdentifier;
-  final DateTime? dateOfBirth;
-  final double? weightKg;
+  final String _id;
+  final String _fullName;
+  final String? _email;
+  final String? phone; // not in UML private list
+  final List<String> _roles;
+  final String? _verificationStatus;
+  final String? _patientIdentifier;
+  final DateTime? _dateOfBirth;
+  final double? _weightKg;
+
+  String get id => _id;
+  String get fullName => _fullName;
+  String? get email => _email;
+  List<String> get roles => _roles;
+  String? get verificationStatus => _verificationStatus;
+  String? get patientIdentifier => _patientIdentifier;
+  DateTime? get dateOfBirth => _dateOfBirth;
+  double? get weightKg => _weightKg;
 
   UserModel({
-    required this.id,
-    required this.fullName,
-    this.email,
+    required String id,
+    required String fullName,
+    String? email,
     this.phone,
-    required this.roles,
-    this.verificationStatus,
-    this.patientIdentifier,
-    this.dateOfBirth,
-    this.weightKg,
-  });
+    required List<String> roles,
+    String? verificationStatus,
+    String? patientIdentifier,
+    DateTime? dateOfBirth,
+    double? weightKg,
+  })  : _id = id,
+        _fullName = fullName,
+        _email = email,
+        _roles = roles,
+        _verificationStatus = verificationStatus,
+        _patientIdentifier = patientIdentifier,
+        _dateOfBirth = dateOfBirth,
+        _weightKg = weightKg;
 
-  bool get isProvider => roles.contains('provider');
-  bool get isPatient => roles.contains('patient');
-  bool get isCaregiver => roles.contains('caregiver');
-  bool get hasMultipleRoles => roles.length > 1;
+  bool get isProvider => _roles.contains('provider');
+  bool get isPatient => _roles.contains('patient');
+  bool get isCaregiver => _roles.contains('caregiver');
+  bool get hasMultipleRoles => _roles.length > 1;
 
   /// Computed from dateOfBirth; null when dateOfBirth is unknown.
   int? get age {
-    if (dateOfBirth == null) return null;
+    if (_dateOfBirth == null) return null;
     final now = DateTime.now();
-    int a = now.year - dateOfBirth!.year;
-    if (now.month < dateOfBirth!.month ||
-        (now.month == dateOfBirth!.month && now.day < dateOfBirth!.day)) {
+    int a = now.year - _dateOfBirth!.year;
+    if (now.month < _dateOfBirth!.month ||
+        (now.month == _dateOfBirth!.month && now.day < _dateOfBirth!.day)) {
       a--;
     }
     return a;
@@ -41,7 +57,7 @@ class UserModel {
   /// True when this user is not a patient, or when both dateOfBirth and
   /// weightKg are filled. Used to gate the complete-profile redirect.
   bool get isPatientProfileComplete =>
-      !isPatient || (dateOfBirth != null && weightKg != null);
+      !isPatient || (_dateOfBirth != null && _weightKg != null);
 
   factory UserModel.fromMap(Map<String, dynamic> map) {
     return UserModel(
@@ -57,13 +73,13 @@ class UserModel {
 
   Map<String, dynamic> toMap() {
     return {
-      'id': id,
-      'full_name': fullName,
-      'email': email,
+      'id': _id,
+      'full_name': _fullName,
+      'email': _email,
       'phone': phone,
-      'roles': roles,
-      'verification_status': verificationStatus,
-      'patient_identifier': patientIdentifier,
+      'roles': _roles,
+      'verification_status': _verificationStatus,
+      'patient_identifier': _patientIdentifier,
     };
   }
 }

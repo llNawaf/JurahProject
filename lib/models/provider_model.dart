@@ -1,19 +1,29 @@
 class ProviderModel {
-  final String id;
-  final String userId;
-  final String firstName;
-  final String lastName;
-  final String? specialty;
+  final String _id;
+  final String _userId;
+  final String _firstName;
+  final String _lastName;
+  final String? _specialty;
+
+  String get id => _id;
+  String get userId => _userId;
+  String get firstName => _firstName;
+  String get lastName => _lastName;
+  String? get specialty => _specialty;
 
   ProviderModel({
-    required this.id,
-    required this.userId,
-    required this.firstName,
-    required this.lastName,
-    this.specialty,
-  });
+    required String id,
+    required String userId,
+    required String firstName,
+    required String lastName,
+    String? specialty,
+  })  : _id = id,
+        _userId = userId,
+        _firstName = firstName,
+        _lastName = lastName,
+        _specialty = specialty;
 
-  String get fullName => '$firstName $lastName';
+  String get fullName => '$_firstName $_lastName';
 
   factory ProviderModel.fromMap(Map<String, dynamic> map) {
     return ProviderModel(
@@ -27,11 +37,11 @@ class ProviderModel {
 
   Map<String, dynamic> toMap() {
     return {
-      'id': id,
-      'user_id': userId,
-      'first_name': firstName,
-      'last_name': lastName,
-      if (specialty != null) 'specialty': specialty,
+      'id': _id,
+      'user_id': _userId,
+      'first_name': _firstName,
+      'last_name': _lastName,
+      if (_specialty != null) 'specialty': _specialty,
     };
   }
 }
