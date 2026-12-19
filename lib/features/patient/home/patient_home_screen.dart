@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -80,7 +81,8 @@ class _PatientHomeScreenState extends State<PatientHomeScreen> {
         builder: (context, doseState) {
           return Column(
             children: [
-              Padding(
+              // Developer aid for checking notification delivery; not for release builds.
+              if (kDebugMode) Padding(
                 padding: const EdgeInsets.fromLTRB(24, 12, 24, 0),
                 child: SizedBox(
                   width: double.infinity,
