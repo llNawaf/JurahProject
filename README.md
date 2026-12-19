@@ -38,7 +38,7 @@ State is managed with `flutter_bloc`, navigation with `go_router`.
 
 ## Database and access rules
 
-The repository did not include the hosted database schema. [`supabase/migrations`](supabase/migrations/20260101000000_local_schema.sql) is a **reconstruction** written from the app's queries, RPC calls and the team's [design notes](docs/backend-design-notes/). It lets the app run locally; it is not a copy of the production schema or policies.
+The repository did not include the hosted database schema. [`supabase/migrations`](supabase/migrations/20260101000000_local_schema.sql) is a **reconstruction** written from the app's queries, RPC calls and the team's [design notes](docs/design-notes/). It lets the app run locally; it is not a copy of the production schema or policies.
 
 In that reconstruction:
 
@@ -74,7 +74,7 @@ update public.user_roles set status = 'approved' where role = 'provider' and use
 
 ## Team
 
-- **Nawaf Almatrafi** ([llNawaf](https://github.com/llNawaf)) — team leader and repository maintainer. Committed the application to this repository and, for this publication, added the local schema, access-rule tests and setup.
+- **Nawaf Almatrafi** ([llNawaf](https://github.com/llNawaf)) — team leader and repository maintainer. Committed the application to this repository, aligned the data models with the team's UML design and, for this publication, added the local schema, access-rule tests and setup.
 - **Samuel T Darblo** — team member.
 
-The design notes in `docs/backend-design-notes/` were written to brief an AI coding assistant on the backend. The local schema, tests and this README were prepared with AI assistance.
+The [design notes](docs/design-notes/) were written to brief an AI coding assistant on the backend. The local schema, tests and this README were prepared with AI assistance.

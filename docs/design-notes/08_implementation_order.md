@@ -1,6 +1,6 @@
 # Suggested Implementation Order
 
-For optimal momentum and dependency resolution, it is recommended to implement the backend logic in the following phase order. Claude Code should tackle these strictly chronologically.
+For optimal momentum and dependency resolution, it is recommended to implement the backend logic in the following phase order.
 
 ## Phase 1: Foundation
 1. **Database Schema & ORM Setup**: Implement the entities defined in `05_data_models.md`.
