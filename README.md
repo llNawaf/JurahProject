@@ -1,96 +1,80 @@
-# 🩺 Jurah – Medication & Health Tracking App
+# Jurah — Medication Management App
 
-Jurah is a mobile application developed to help patients manage their medications and health data efficiently, while enabling healthcare providers to monitor adherence and improve patient care.
+![Flutter](https://img.shields.io/badge/Flutter-Dart-02569B?logo=flutter&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-Auth%20%2B%20Postgres%20%2B%20RLS-3FCF8E?logo=supabase&logoColor=white)
 
----
+Jurah (جرعة, "dose") helps patients follow their medication schedule and lets their healthcare provider see how well they are keeping to it. It is a university team project with English and Arabic (right-to-left) interfaces.
 
-## 🚀 Features
+| Patient: today | Weekly report | Health records |
+| --- | --- | --- |
+| <img src="docs/images/patient-home.png" width="250" alt="Today's doses"> | <img src="docs/images/patient-report.png" width="250" alt="Weekly adherence report"> | <img src="docs/images/patient-health.png" width="250" alt="Blood sugar, blood pressure and weight"> |
 
-### 👤 Patient
-- View daily medication schedule (Today screen)
-- Mark doses as **Taken / Missed / Skipped**
-- Track health readings:
-  - Blood Sugar
-  - Blood Pressure
-  - Weight
-- View weekly adherence report
-- Receive medication reminders
+| Provider: patient view | Arabic interface | Appointments |
+| --- | --- | --- |
+| <img src="docs/images/provider-patient.png" width="250" alt="Provider view of a patient"> | <img src="docs/images/patient-home-ar.png" width="250" alt="Arabic right-to-left home screen"> | <img src="docs/images/patient-schedule.png" width="250" alt="Upcoming appointments"> |
 
-### 🩺 Provider
-- Create and manage medication plans
-- Monitor patient adherence
-- View patient health data
-- Receive alerts for missed doses
+The screenshots are from the web build running against a local Supabase stack. Every name and reading in them is made up.
 
-### 👥 Caregiver
-- View patient medication schedule
-- Monitor adherence and health status (read-only)
+## Features
 
----
+- **Patients** see today's doses, mark them taken, skipped (with a reason) or missed, record blood sugar, blood pressure and weight, and review a seven-day adherence report.
+- **Providers**, once approved, link patients by their ID, create medication plans and appointments, and are alerted when a patient skips three or more doses in a day.
+- **Caregivers** get read-only access after the other side accepts their link request.
+- Local reminders for doses and appointments on mobile.
 
-## ⚙️ Tech Stack
+## Architecture
 
-- **Programming Language:** Dart  
-- **Framework:** Flutter  
-- **Backend:** Supabase  
-- **Database:** PostgreSQL  
-- **Authentication:** Supabase Auth  
-- **Notifications:** flutter_local_notifications  
-- **State Management:** Bloc  
+```mermaid
+flowchart LR
+    subgraph App[Flutter app]
+        UI[Screens] --> C[Cubits] --> S[Services]
+    end
+    S -->|sign in| A[Supabase Auth]
+    S -->|queries and RPCs| DB[(Postgres)]
+    DB --- R[Row Level Security]
+```
 
----
+State is managed with `flutter_bloc`, navigation with `go_router`.
 
-## 🧱 Architecture
+## Database and access rules
 
-The application follows a **Client–Server Architecture**, where:
+The repository did not include the hosted database schema. [`supabase/migrations`](supabase/migrations/20260101000000_local_schema.sql) is a **reconstruction** written from the app's queries, RPC calls and the team's [design notes](docs/backend-design-notes/). It lets the app run locally; it is not a copy of the production schema or policies.
 
-- The mobile app (Flutter) acts as the client  
-- Supabase provides backend services (authentication, database, APIs)  
+In that reconstruction:
 
-Internally, the app follows an MVC-like structure:
-- **Models** → represent data  
-- **Services** → handle business logic and API calls  
-- **UI (Widgets)** → display data to users  
+- A patient sees only their own records.
+- A provider sees a patient only when approved and linked, and cannot approve themselves.
+- A caregiver sees nothing until the request is accepted, and can never write.
 
----
+[`supabase/tests/rls_test.sql`](supabase/tests/rls_test.sql) checks these rules with 12 pgTAP assertions.
 
-## 📱 Main Screens
+## Run it locally
 
-- Login / Register  
-- Today (Daily Doses)  
-- My Health  
-- Weekly Report  
-- Appointments  
-- Provider Dashboard  
-- Settings  
+Needs Flutter, Docker and the [Supabase CLI](https://supabase.com/docs/guides/local-development).
 
----
+```bash
+supabase start          # applies the migration
+supabase test db        # runs the access-rule tests
+cp .env.example .env    # then paste the publishable key printed by `supabase status`
+flutter pub get
+flutter run -d chrome   # or a connected device
+```
 
-## 🔐 Security
+Provider accounts start as `pending`. There is no admin screen, so approve one in the database:
 
-- Secure authentication using Supabase  
-- Role-based access control (Patient / Provider / Caregiver)  
-- Row Level Security (RLS) applied at database level  
-- Each user can only access their own data or linked data  
+```sql
+update public.user_roles set status = 'approved' where role = 'provider' and user_id = '<id>';
+```
 
----
+## Limitations
 
-## ⚠️ Important Notes
+- No Dart unit or widget tests yet.
+- Reminders were not verified on a physical device for this publication; the web build does not exercise them.
+- Not a medical device, and not for use with real patient data as it stands.
 
-- Only patients can update dose status  
-- Providers can only manage linked patients  
-- Caregivers have read-only access  
-- Data access is controlled via Supabase RLS  
+## Team
 
----
+- **Nawaf Almatrafi** ([llNawaf](https://github.com/llNawaf)) — team leader and repository maintainer. Committed the application to this repository and, for this publication, added the local schema, access-rule tests and setup.
+- **Samuel T Darblo** — team member.
 
-## 📌 Future Improvements
-
-- Advanced analytics for adherence  
-- Smart health recommendations  
-
----
-
-## 👨‍💻 Author
-Nawaf Almutrafi  
-Samuel T Darblo
+The design notes in `docs/backend-design-notes/` were written to brief an AI coding assistant on the backend. The local schema, tests and this README were prepared with AI assistance.
